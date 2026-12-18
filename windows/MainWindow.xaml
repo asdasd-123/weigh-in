@@ -1,0 +1,74 @@
+<Window x:Class="MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Weigh In" Width="504" Height="738"
+ MinWidth="466" MinHeight="610" WindowStartupLocation="CenterScreen" Background="#F4F6F4"
+ Foreground="#122B30" FontFamily="Segoe UI" TextOptions.TextFormattingMode="Display">
+ <Grid Margin="26,24,26,20">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+   <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <DockPanel>
+   <Border Background="#123D40" CornerRadius="10" Width="36" Height="36">
+    <Viewbox Margin="7">
+     <Path Stroke="#AEF3D7" StrokeThickness="1.8" StrokeLineJoin="Round" Data="M4,2 L20,2 Q22,2 22,4 L22,20 Q22,22 20,22 L4,22 Q2,22 2,20 L2,4 Q2,2 4,2 M6,8 Q12,3 18,8 L15,12 Q12,10 9,12 Z M12,11 L14,7"/>
+    </Viewbox>
+   </Border>
+   <TextBlock Text="Weigh In" FontSize="23" FontWeight="SemiBold" Margin="11,0" VerticalAlignment="Center"/>
+   <Button DockPanel.Dock="Right" Click="EditProfile" Name="ProfileButton" Content="Set profile" Padding="12,6" Background="White" BorderBrush="#C8DAD6" Cursor="Hand" FontSize="14"/><TextBlock Margin="0,0,14,0" Text="eufy   /   C20" FontSize="14" Foreground="#496664" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+  </DockPanel>
+  <Border Grid.Row="1" Background="#123D40" CornerRadius="20" Padding="20,14" Margin="0,15,0,14">
+   <StackPanel>
+    <StackPanel Orientation="Horizontal">
+     <Ellipse Width="9" Height="9" Fill="#8AE5B9" x:Name="Light" Margin="0,2,9,0"/>
+     <TextBlock Foreground="#B7F4D8" FontSize="16" FontWeight="SemiBold" x:Name="Status" Text="Starting Bluetooth"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,2,0,4">
+     <TextBlock x:Name="Number" Text="– –" FontSize="54" FontWeight="SemiBold" Foreground="White"/>
+     <TextBlock Text="kg" FontSize="22" Margin="10,0,0,14" VerticalAlignment="Bottom" Foreground="#B3D7D4"/>
+    </StackPanel>
+        <UniformGrid Columns="2" Margin="0,0,0,9">
+      <Border Background="#215054" CornerRadius="10" Margin="0,0,5,0" Padding="13,10">
+       <StackPanel>
+        <TextBlock Text="Impedance" Foreground="#B3D7D4" FontSize="13"/>
+        <TextBlock x:Name="Resistance" Foreground="White" FontSize="18" FontWeight="SemiBold" Margin="0,3,0,0"/>
+       </StackPanel>
+      </Border>
+      <Border Background="#215054" CornerRadius="10" Margin="5,0,0,0" Padding="13,10">
+       <StackPanel>
+        <TextBlock Text="Heart rate" Foreground="#B3D7D4" FontSize="13"/>
+        <TextBlock x:Name="Pulse" Foreground="White" FontSize="18" FontWeight="SemiBold" Margin="0,3,0,0"/>
+       </StackPanel>
+      </Border>
+    </UniformGrid>
+    <TextBlock Name="EstimateTitle" Foreground="#B7F4D8" FontSize="13" TextWrapping="Wrap" Margin="0,1,0,3"/>
+    <TextBlock Name="EstimateText" Foreground="White" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,9"/>
+    <TextBlock x:Name="Hint" FontSize="14" Foreground="#E1EFEE" TextWrapping="Wrap" MinHeight="42" LineHeight="21"/>
+   </StackPanel>
+  </Border>
+  <DockPanel Grid.Row="2" Margin="1,0,1,10">
+   <Button Content="History" x:Name="HistoryButton" Click="ListMode" Padding="9,4" FontSize="14" FontWeight="SemiBold" Background="#D6ECE5" BorderThickness="0" Cursor="Hand"/>
+   <Button Content="Weekly averages" x:Name="WeekButton" Click="ListMode" Padding="10,4" FontSize="14" Background="Transparent" BorderThickness="0" Cursor="Hand"/>
+   <Button Content="Show data folder" Foreground="#146B60" Background="Transparent" BorderThickness="0" FontSize="13" Padding="6,4" Cursor="Hand" HorizontalAlignment="Right" Click="OpenFolder"/>
+  </DockPanel>
+  <Border Grid.Row="3" CornerRadius="14" Background="White" Padding="14,4">
+   <Grid>
+    <TextBlock x:Name="Empty" Text="Your first settled weight will appear here." Foreground="#526B6E" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="14"/>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="Rows"/></ScrollViewer>
+        <DockPanel Name="WeekPanel" Visibility="Collapsed" Background="White">
+     <StackPanel DockPanel.Dock="Top">
+      <StackPanel Orientation="Horizontal" Margin="0,5,0,2">
+       <CheckBox x:Name="WholeDay" Content="All day" VerticalAlignment="Center" Margin="0,0,12,0" Click="ToggleHours"/>
+       <TextBox x:Name="FromTime" Width="61" Padding="5,4" MaxLength="5" ToolTip="Start, 24-hour time" VerticalContentAlignment="Center"/>
+       <TextBlock Text="to" Margin="8,0" VerticalAlignment="Center"/>
+       <TextBox x:Name="UntilTime" Width="61" Padding="5,4" MaxLength="5" ToolTip="End, excluded" VerticalContentAlignment="Center"/>
+       <Button Content="Apply" Click="ApplyHours" Margin="10,0,0,0" Padding="12,4" Cursor="Hand"/>
+      </StackPanel>
+      <TextBlock x:Name="Period" FontSize="12" TextWrapping="Wrap" Margin="1,3,0,5" Foreground="#166659"/>
+     </StackPanel>
+     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="Weeks"/></ScrollViewer>
+    </DockPanel>
+   </Grid>
+  </Border>
+  <TextBlock Grid.Row="4" Margin="0,17,0,0" FontSize="12" HorizontalAlignment="Center" Foreground="#526B6E" Text="Stored on this PC   ·   Close to stop listening"/>
+ </Grid>
+</Window>

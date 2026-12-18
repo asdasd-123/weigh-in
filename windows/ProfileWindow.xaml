@@ -1,0 +1,33 @@
+<Window x:Class="ProfileWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Weigh In   /   Profile"
+ Background="#F4F6F4" Foreground="#123D40" FontFamily="Segoe UI" FontSize="14" Width="432"
+ SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
+ <StackPanel Margin="24">
+  <TextBlock Text="Your profile" FontSize="23" FontWeight="SemiBold"/>
+  <TextBlock TextWrapping="Wrap" Margin="0,6,0,16" Text="Optional for body estimates. This Windows account has one local profile. Age is calculated for each weigh-in date."/>
+  <UniformGrid Columns="2">
+   <StackPanel Margin="0,0,6,0">
+    <TextBlock Text="Height (cm)"/>
+    <TextBox x:Name="HeightBox" MaxLength="3" Padding="8" Margin="0,5,0,14"/>
+   </StackPanel>
+   <StackPanel Margin="6,0,0,0">
+    <TextBlock Text="Date of birth (DD/MM/YYYY)"/>
+    <TextBox x:Name="BirthBox" MaxLength="10" ToolTip="For example, 24/09/1990" Padding="8" Margin="0,5,0,14"/>
+   </StackPanel>
+  </UniformGrid>
+  <TextBlock Text="Sex used by the equations"/>
+  <ComboBox x:Name="SexBox" Padding="8" Margin="0,5,0,14"><ComboBoxItem Content="Female"/><ComboBoxItem Content="Male"/></ComboBox>
+  <CheckBox x:Name="AthleteBox" Content="Athlete mode for P3 comparison" VerticalContentAlignment="Center"/>
+  <Border Background="White" CornerRadius="10" Margin="0,16,0,0" Padding="12">
+   <TextBlock TextWrapping="Wrap" FontSize="13" Text="Body fat uses a foot-to-foot study by Wu et al. (ages up to 75). P3 estimates use a separate Eufy-compatible model. Neither method is validated for this C20. Use for trends only."/>
+  </Border>
+  <TextBlock x:Name="Feedback" Foreground="#A33821" TextWrapping="Wrap" MinHeight="28" Margin="0,6,0,0"/>
+  <DockPanel>
+   <Button Content="Clear profile" Padding="9,7" Click="Clear" x:Name="ClearButton"/>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+    <Button Content="Cancel" IsCancel="True" Padding="10,7" Margin="0,0,8,0"/>
+    <Button Content="Save profile" IsDefault="True" Click="Save" Padding="12,7" FontWeight="SemiBold"/>
+   </StackPanel>
+  </DockPanel>
+ </StackPanel>
+</Window>
